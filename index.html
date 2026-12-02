@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>TuPocket</title>
+<meta name="description" content="Tienda online TuPocket: perfumes árabes, cosmética, hogar y tecnología.">
+<meta name="theme-color" content="#0b0b0b">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="TuPocket">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<link rel="icon" href="icon-192.png">
+<link rel="manifest" href="manifest.webmanifest">
+<style>
+  :root{--oro:#d4af37;--oro2:#f3d77a;--oro3:#9c7a1e;--negro:#0b0b0b;--carta:#151515;--linea:rgba(212,175,55,.35)}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--negro);color:#f5f0e1;font-family:-apple-system,BlinkMacSystemFont,"SF Pro Text","Segoe UI",Roboto,sans-serif}
+  body{min-height:100vh;padding-bottom:calc(84px + env(safe-area-inset-bottom))}
+  a{color:inherit;text-decoration:none}
+  .oro{background:linear-gradient(135deg,var(--oro2),var(--oro) 45%,var(--oro3));-webkit-background-clip:text;background-clip:text;color:transparent}
+  header{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:12px;padding:calc(10px + env(safe-area-inset-top)) 16px 10px;background:rgba(11,11,11,.92);backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);border-bottom:1px solid var(--linea)}
+  header button{background:none;border:0;padding:6px;color:var(--oro);cursor:pointer}
+  header h1{flex:1;margin:0;font-size:20px;letter-spacing:3px;font-weight:700;text-align:center}
+  .hero{position:relative}
+  .hero img{display:block;width:100%}
+  .hero:after{content:"";position:absolute;left:0;right:0;bottom:0;height:40%;background:linear-gradient(transparent,var(--negro))}
+  .lema{text-align:center;margin:-6px 20px 4px;font-size:13px;letter-spacing:2px;color:#cbb67a;position:relative}
+  .sep{height:1px;margin:14px 40px;background:linear-gradient(90deg,transparent,var(--oro),transparent)}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;padding:6px 16px 10px;max-width:620px;margin:0 auto}
+  .tile{background:linear-gradient(160deg,#1c1c1c,#101010);border:1px solid var(--linea);border-radius:18px;padding:18px 12px;display:flex;flex-direction:column;align-items:center;gap:10px;box-shadow:0 6px 18px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.04);transition:transform .12s}
+  .tile:active{transform:scale(.96)}
+  .ico{width:54px;height:54px;border-radius:50%;display:grid;place-items:center;background:radial-gradient(circle at 30% 30%,#2a2416,#0e0e0e);border:1px solid var(--oro)}
+  .ico svg{width:26px;height:26px;stroke:var(--oro);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  .tile b{font-size:14px;font-weight:600;letter-spacing:.5px;text-align:center}
+  .barra{position:fixed;left:0;right:0;bottom:0;z-index:5;display:flex;justify-content:space-around;padding:8px 0 calc(8px + env(safe-area-inset-bottom));background:rgba(11,11,11,.95);border-top:1px solid var(--linea)}
+  .barra a{display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px;color:#cbb67a}
+  .barra svg{width:24px;height:24px;stroke:var(--oro);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+  /* menú lateral */
+  #velo{position:fixed;inset:0;background:rgba(0,0,0,.6);opacity:0;pointer-events:none;transition:.25s;z-index:8}
+  #menu{position:fixed;top:0;bottom:0;left:0;width:82%;max-width:320px;background:#0f0f0f;border-right:1px solid var(--linea);transform:translateX(-100%);transition:.25s;z-index:9;overflow-y:auto;padding:calc(18px + env(safe-area-inset-top)) 0 calc(24px + env(safe-area-inset-bottom))}
+  body.abierto #velo{opacity:1;pointer-events:auto} body.abierto #menu{transform:none}
+  #menu img{display:block;width:96px;height:96px;border-radius:22px;margin:0 auto 10px;border:1px solid var(--oro)}
+  #menu h3{margin:18px 22px 6px;font-size:11px;letter-spacing:2px;color:var(--oro)}
+  #menu a{display:block;padding:11px 22px;font-size:15px;border-bottom:1px solid rgba(255,255,255,.04)}
+  /* guía de instalación */
+  #guia{position:fixed;left:12px;right:12px;bottom:calc(92px + env(safe-area-inset-bottom));z-index:7;background:#161616;border:1px solid var(--oro);border-radius:18px;padding:16px 16px 14px;box-shadow:0 10px 30px rgba(0,0,0,.6);display:none}
+  #guia.ver{display:block}
+  #guia h4{margin:0 0 8px;font-size:16px}
+  #guia ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#e6dcc0}
+  #guia .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:22px}
+  .comp{display:inline-block;vertical-align:-4px;width:18px;height:18px;stroke:#4da3ff;fill:none;stroke-width:2}
+  footer{text-align:center;font-size:11px;color:#7d7356;padding:16px}
+</style>
+</head>
+<body>
+<header>
+  <button aria-label="Menú" onclick="menu(true)"><svg width="26" height="26" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  <h1 class="oro">TUPOCKET</h1>
+  <a aria-label="Carrito" href="https://www.tupocket.com/cart" style="color:var(--oro);padding:6px"><svg width="24" height="24" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></a>
+</header>
+
+<div class="hero"><img src="banner.jpg" alt="TuPocket"></div>
+<p class="lema">PERFUMES · COSMÉTICA · HOGAR · TECNOLOGÍA</p>
+<div class="sep"></div>
+
+<main class="grid">
+  <a class="tile" href="https://www.tupocket.com"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 9l1.5-5h15L21 9"/><path d="M4 9v11h16V9"/><path d="M3 9h18"/><path d="M9 20v-6h6v6"/></svg></span><b>Tienda</b></a>
+  <a class="tile" href="https://www.tupocket.com/new"><span class="ico"><svg viewBox="0 0 24 24"><path d="M12 3l2.6 5.6 6 .7-4.5 4.1 1.2 6L12 16.4 6.7 19.4l1.2-6L3.4 9.3l6-.7z"/></svg></span><b>Novedades</b></a>
+  <a class="tile" href="https://www.tupocket.com/promotions"><span class="ico"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg></span><b>Ofertas</b></a>
+  <a class="tile" href="https://www.tupocket.com/category/perfumes-cosmetica"><span class="ico"><svg viewBox="0 0 24 24"><path d="M10 3h4v3h-4z"/><path d="M9 6h6l1 3H8z"/><rect x="6" y="9" width="12" height="12" rx="3"/></svg></span><b>Perfumes</b></a>
+  <a class="tile" href="https://www.tupocket.com/category/tecnologia"><span class="ico"><svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="5" rx="1"/><path d="M5 13v8h14v-8"/><path d="M12 8v13"/><path d="M12 8c-1.5-3-5-4-5-1.5S10 8 12 8zM12 8c1.5-3 5-4 5-1.5S14 8 12 8z"/></svg></span><b>Regalos Tech</b></a>
+  <a class="tile" href="https://www.tupocket.com/cart"><span class="ico"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg></span><b>Carrito</b></a>
+  <a class="tile" href="https://www.tupocket.com/auth/login"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Mi Cuenta</b></a>
+  <a class="tile" href="https://www.tupocket.com/auth/register"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 5v6M16 8h6"/></svg></span><b>Registrarse</b></a>
+</main>
+<footer>© TuPocket · tupocket.com</footer>
+
+<nav class="barra">
+  <a href="./"><svg viewBox="0 0 24 24"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/></svg>Inicio</a>
+  <a href="https://www.tupocket.com/promotions"><svg viewBox="0 0 24 24"><path d="M3 12V4h8l10 10-8 8z"/><circle cx="7.5" cy="7.5" r="1.3"/></svg>Ofertas</a>
+  <a href="https://www.tupocket.com/cart"><svg viewBox="0 0 24 24"><path d="M6 6h15l-1.5 9h-12z"/><path d="M6 6 5 3H2"/><circle cx="9" cy="20" r="1.4"/><circle cx="18" cy="20" r="1.4"/></svg>Carrito</a>
+  <a href="mailto:tupocketstore@gmail.com"><svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg>Contacto</a>
+</nav>
+
+<div id="velo" onclick="menu(false)"></div>
+<aside id="menu">
+  <img src="apple-touch-icon.png" alt="">
+  <h3>MENÚ</h3>
+  <a href="./" onclick="menu(false)">Inicio</a>
+  <a href="https://www.tupocket.com/category/perfumes-cosmetica">Perfumes y cosmética</a>
+  <a href="https://www.tupocket.com/category/perfume-arabe">Perfumes árabes</a>
+  <a href="https://www.tupocket.com/category/cuidado-higiene-personal">Cuidado e higiene</a>
+  <a href="https://www.tupocket.com/category/hogar">Hogar</a>
+  <a href="https://www.tupocket.com/category/tecnologia">Regalos tech</a>
+  <a href="https://www.tupocket.com/auth/login">Acceso clientes</a>
+  <a href="https://www.tupocket.com/auth/register">Registrarse</a>
+  <a href="https://www.tupocket.com/contact">Contacto</a>
+  <h3>INFORMACIÓN</h3>
+  <a href="https://www.tupocket.com/legal/terminos-condiciones-envios">Política de envíos</a>
+  <a href="https://www.tupocket.com/legal/terminos-condiciones-devolucion">Política de devolución</a>
+  <a href="https://www.tupocket.com/legal/terminos-condiciones-compra">Condiciones de compra</a>
+  <a href="https://www.tupocket.com/legal/politica-privacidad">Política de privacidad</a>
+  <h3>SÍGUENOS</h3>
+  <a href="https://www.instagram.com/tupocket.com_/">Instagram</a>
+  <a href="https://www.tiktok.com/@tu.pocket">TikTok</a>
+  <a href="https://www.facebook.com/profile.php?id=61559624535396">Facebook</a>
+  <a href="https://www.youtube.com/@tupocket-online-shop">YouTube</a>
+</aside>
+
+<div id="guia" role="dialog" aria-label="Instalar TuPocket">
+  <button class="x" aria-label="Cerrar" onclick="cerrarGuia()">×</button>
+  <h4 class="oro">Instala la app TuPocket</h4>
+  <ol id="pasos"></ol>
+</div>
+
+<script>
+  function menu(a){document.body.classList.toggle('abierto',a)}
+  var ua=navigator.userAgent||'';
+  var ios=/iPhone|iPad|iPod/.test(ua)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+  var instalada=window.navigator.standalone===true||matchMedia('(display-mode: standalone)').matches;
+  var compartir='<svg class="comp" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
+  function cerrarGuia(){document.getElementById('guia').classList.remove('ver');try{sessionStorage.setItem('guiaVista','1')}catch(e){}}
+  var vista=false;try{vista=sessionStorage.getItem('guiaVista')==='1'}catch(e){}
+  if(!instalada&&!vista){
+    var p=document.getElementById('pasos');
+    if(ios){
+      var noSafari=/CriOS|FxiOS|EdgiOS|Instagram|FBAN|FBAV|WhatsApp/.test(ua);
+      p.innerHTML=(noSafari?'<li>Abre este enlace en <b>Safari</b>.</li>':'')+
+        '<li>Pulsa el botón <b>Compartir</b> '+compartir+' (abajo, o en «⋯»).</li>'+
+        '<li>Elige <b>«Añadir a pantalla de inicio»</b>.</li>'+
+        '<li>Pulsa <b>Añadir</b>. ¡Ya tienes el icono de TuPocket!</li>';
+    }else{
+      p.innerHTML='<li>Pulsa el menú <b>⋮</b> del navegador.</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li>';
+    }
+    document.getElementById('guia').classList.add('ver');
+  }
+  if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
+</script>
+</body>
+</html>
