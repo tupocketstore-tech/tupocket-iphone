@@ -51,6 +51,11 @@
   #guia ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#e6dcc0}
   #guia .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:22px}
   .comp{display:inline-block;vertical-align:-4px;width:18px;height:18px;stroke:#4da3ff;fill:none;stroke-width:2}
+  .andr{max-width:620px;margin:8px auto 0;padding:0 16px;text-align:center}
+  .btnAndr{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:16px;font-weight:700;font-size:16px;color:#111;background:linear-gradient(135deg,var(--oro2),var(--oro) 50%,var(--oro3));box-shadow:0 6px 18px rgba(212,175,55,.25)}
+  .btnAndr svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .andr p{font-size:12px;color:#9c8f6a;margin:10px 0 0}
+  body.ios .btnAndr,body.instalada .andr{display:none}
   footer{text-align:center;font-size:11px;color:#7d7356;padding:16px}
 </style>
 </head>
@@ -75,6 +80,10 @@
   <a class="tile" href="https://www.tupocket.com/auth/login"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Mi Cuenta</b></a>
   <a class="tile" href="https://www.tupocket.com/auth/register"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 5v6M16 8h6"/></svg></span><b>Registrarse</b></a>
 </main>
+<section id="android" class="andr">
+  <a class="btnAndr" href="TuPocket.apk" download="TuPocket.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Descargar app para Android</a>
+  <p>¿Tienes iPhone? Pulsa <b>Compartir</b> → <b>«Añadir a pantalla de inicio»</b>.</p>
+</section>
 <footer>© TuPocket · tupocket.com</footer>
 
 <nav class="barra">
@@ -123,6 +132,7 @@
   var compartir='<svg class="comp" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
   function cerrarGuia(){document.getElementById('guia').classList.remove('ver');try{sessionStorage.setItem('guiaVista','1')}catch(e){}}
   var vista=false;try{vista=sessionStorage.getItem('guiaVista')==='1'}catch(e){}
+  if(ios)document.body.classList.add('ios'); if(instalada)document.body.classList.add('instalada');
   if(!instalada&&!vista){
     var p=document.getElementById('pasos');
     if(ios){
@@ -132,7 +142,7 @@
         '<li>Elige <b>«Añadir a pantalla de inicio»</b>.</li>'+
         '<li>Pulsa <b>Añadir</b>. ¡Ya tienes el icono de TuPocket!</li>';
     }else{
-      p.innerHTML='<li>Pulsa el menú <b>⋮</b> del navegador.</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li>';
+      p.innerHTML='<li>Pulsa <a href="TuPocket.apk" download style="color:var(--oro2);text-decoration:underline"><b>Descargar app para Android</b></a>.</li><li>Abre el archivo <b>TuPocket.apk</b> y pulsa <b>Instalar</b> (si te lo pide, permite «instalar de esta fuente»).</li><li>Si tenías la app antigua de TuPocket, desinstálala antes.</li>';
     }
     document.getElementById('guia').classList.add('ver');
   }
