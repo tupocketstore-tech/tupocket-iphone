@@ -51,6 +51,20 @@
   #guia ol{margin:0;padding-left:20px;font-size:14px;line-height:1.55;color:#e6dcc0}
   #guia .x{position:absolute;top:8px;right:10px;background:none;border:0;color:#aaa;font-size:22px}
   .comp{display:inline-block;vertical-align:-4px;width:18px;height:18px;stroke:#4da3ff;fill:none;stroke-width:2}
+  .andr{max-width:620px;margin:8px auto 0;padding:0 16px;text-align:center}
+  .btnAndr{display:flex;align-items:center;justify-content:center;gap:10px;padding:15px;border-radius:16px;font-weight:700;font-size:16px;color:#111;background:linear-gradient(135deg,var(--oro2),var(--oro) 50%,var(--oro3));box-shadow:0 6px 18px rgba(212,175,55,.25)}
+  .btnAndr svg{width:22px;height:22px;stroke:#111;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+  .andr p{font-size:12px;color:#9c8f6a;margin:10px 0 0}
+  body.ios .btnAndr,body.instalada .andr{display:none}
+  .compartir{max-width:620px;margin:14px auto 0;padding:0 16px}
+  .btnComp{width:100%;display:flex;align-items:center;justify-content:center;gap:10px;padding:14px;border-radius:16px;font:700 14px/1 inherit;letter-spacing:1.5px;color:var(--oro);background:linear-gradient(90deg,#2a2414,#14110a);border:1px solid var(--oro);cursor:pointer}
+  .btnComp svg{width:20px;height:20px;stroke:var(--oro);fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+  #hojaComp{position:fixed;inset:0;z-index:10;background:rgba(0,0,0,.6);display:none;align-items:flex-end;justify-content:center}
+  #hojaComp.ver{display:flex}
+  #hojaComp .caja{width:min(460px,100%);margin:0 10px calc(14px + env(safe-area-inset-bottom));background:#161616;border:1px solid var(--oro);border-radius:18px;padding:18px 16px 10px;text-align:center}
+  #hojaComp .ops{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:14px 0 6px}
+  #hojaComp .ops a,#hojaComp .ops button{display:flex;align-items:center;justify-content:center;height:48px;border-radius:12px;border:1px solid var(--linea);background:#1d1d1d;color:#f3ead0;font-family:inherit;font-size:15px;font-weight:600;cursor:pointer}
+  #hojaComp .cerrar{background:none;border:0;color:#9c8f6a;font-size:13px;padding:8px;cursor:pointer}
   footer{text-align:center;font-size:11px;color:#7d7356;padding:16px}
 </style>
 </head>
@@ -75,6 +89,13 @@
   <a class="tile" href="https://www.tupocket.com/auth/login"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/></svg></span><b>Mi Cuenta</b></a>
   <a class="tile" href="https://www.tupocket.com/auth/register"><span class="ico"><svg viewBox="0 0 24 24"><circle cx="10" cy="8" r="4"/><path d="M2 21c1.5-4 4.5-6 8-6s6.5 2 8 6"/><path d="M19 5v6M16 8h6"/></svg></span><b>Registrarse</b></a>
 </main>
+<section class="compartir">
+  <button type="button" class="btnComp" onclick="compartirApp()"><svg viewBox="0 0 24 24"><circle cx="18" cy="5" r="2.5"/><circle cx="6" cy="12" r="2.5"/><circle cx="18" cy="19" r="2.5"/><path d="M8.2 10.8l7.6-4.4M8.2 13.2l7.6 4.4"/></svg>COMPARTIR LA APP</button>
+</section>
+<section id="android" class="andr">
+  <a class="btnAndr" href="TuPocket.apk" download="TuPocket.apk"><svg viewBox="0 0 24 24"><path d="M12 3v12M7 10l5 5 5-5"/><path d="M4 19h16"/></svg>Descargar app para Android</a>
+  <p>¿Tienes iPhone? Pulsa <b>Compartir</b> → <b>«Añadir a pantalla de inicio»</b>.</p>
+</section>
 <footer>© TuPocket · tupocket.com</footer>
 
 <nav class="barra">
@@ -97,6 +118,7 @@
   <a href="https://www.tupocket.com/auth/login">Acceso clientes</a>
   <a href="https://www.tupocket.com/auth/register">Registrarse</a>
   <a href="https://www.tupocket.com/contact">Contacto</a>
+  <a href="#" onclick="menu(false);compartirApp();return false">Compartir la app</a>
   <h3>INFORMACIÓN</h3>
   <a href="https://www.tupocket.com/legal/terminos-condiciones-envios">Política de envíos</a>
   <a href="https://www.tupocket.com/legal/terminos-condiciones-devolucion">Política de devolución</a>
@@ -109,6 +131,18 @@
   <a href="https://www.youtube.com/@tupocket-online-shop">YouTube</a>
 </aside>
 
+<div id="hojaComp" onclick="if(event.target===this)this.classList.remove('ver')">
+  <div class="caja" role="dialog" aria-label="Compartir la app">
+    <h4 class="oro" style="margin:0">Compartir TuPocket</h4>
+    <div class="ops">
+      <a id="cWa" target="_blank" rel="noopener">WhatsApp</a>
+      <a id="cTg" target="_blank" rel="noopener">Telegram</a>
+      <a id="cFb" target="_blank" rel="noopener">Facebook</a>
+      <button type="button" onclick="copiarApp()">Copiar enlace</button>
+    </div>
+    <button type="button" class="cerrar" onclick="document.getElementById('hojaComp').classList.remove('ver')">Cerrar</button>
+  </div>
+</div>
 <div id="guia" role="dialog" aria-label="Instalar TuPocket">
   <button class="x" aria-label="Cerrar" onclick="cerrarGuia()">×</button>
   <h4 class="oro">Instala la app TuPocket</h4>
@@ -123,6 +157,7 @@
   var compartir='<svg class="comp" viewBox="0 0 24 24"><path d="M12 3v12M8 7l4-4 4 4"/><path d="M5 11v9h14v-9"/></svg>';
   function cerrarGuia(){document.getElementById('guia').classList.remove('ver');try{sessionStorage.setItem('guiaVista','1')}catch(e){}}
   var vista=false;try{vista=sessionStorage.getItem('guiaVista')==='1'}catch(e){}
+  if(ios)document.body.classList.add('ios'); if(instalada)document.body.classList.add('instalada');
   if(!instalada&&!vista){
     var p=document.getElementById('pasos');
     if(ios){
@@ -132,10 +167,25 @@
         '<li>Elige <b>«Añadir a pantalla de inicio»</b>.</li>'+
         '<li>Pulsa <b>Añadir</b>. ¡Ya tienes el icono de TuPocket!</li>';
     }else{
-      p.innerHTML='<li>Pulsa el menú <b>⋮</b> del navegador.</li><li>Elige <b>«Instalar aplicación»</b> o <b>«Añadir a pantalla de inicio»</b>.</li>';
+      p.innerHTML='<li>Pulsa <a href="TuPocket.apk" download style="color:var(--oro2);text-decoration:underline"><b>Descargar app para Android</b></a>.</li><li>Abre el archivo <b>TuPocket.apk</b> y pulsa <b>Instalar</b> (si te lo pide, permite «instalar de esta fuente»).</li><li>Si tenías la app antigua de TuPocket, desinstálala antes.</li>';
     }
     document.getElementById('guia').classList.add('ver');
   }
+  var ENLACE_APP='https://tupocketstore-tech.github.io/tupocket-iphone/';
+  var TEXTO_APP='¡Descubre la app de TuPocket! ✨ Perfumes, cosmética y regalos tech. Descárgala gratis (Android y iPhone): ';
+  document.getElementById('cWa').href='https://wa.me/?text='+encodeURIComponent(TEXTO_APP+ENLACE_APP);
+  document.getElementById('cTg').href='https://t.me/share/url?url='+encodeURIComponent(ENLACE_APP)+'&text='+encodeURIComponent(TEXTO_APP);
+  document.getElementById('cFb').href='https://www.facebook.com/sharer/sharer.php?u='+encodeURIComponent(ENLACE_APP);
+  function compartirApp(){
+    if(navigator.share){navigator.share({title:'TuPocket',text:TEXTO_APP,url:ENLACE_APP}).catch(function(){});}
+    else document.getElementById('hojaComp').classList.add('ver');
+  }
+  function copiarApp(){
+    var t=TEXTO_APP+ENLACE_APP, ok=function(){alertaCopia()};
+    if(navigator.clipboard&&navigator.clipboard.writeText)navigator.clipboard.writeText(t).then(ok,function(){viejo(t)});else viejo(t);
+    function viejo(x){var a=document.createElement('textarea');a.value=x;document.body.appendChild(a);a.select();try{document.execCommand('copy')}catch(e){}a.remove();ok()}
+  }
+  function alertaCopia(){var b=document.querySelector('#hojaComp h4');b.textContent='¡Enlace copiado! ✓';setTimeout(function(){b.textContent='Compartir TuPocket'},1800)}
   if('serviceWorker' in navigator){navigator.serviceWorker.register('sw.js').catch(function(){})}
 </script>
 </body>

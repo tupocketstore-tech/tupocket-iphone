@@ -1,5 +1,5 @@
-// TuPocket app iPhone v1.1 – guarda la portada para abrir rápido
-const C = 'tupocket-v1.1';
+// TuPocket app iPhone v1.3 – guarda la portada para abrir rápido
+const C = 'tupocket-v1.3';
 const FILES = ['./', './index.html', './banner.jpg', './apple-touch-icon.png', './icon-192.png', './manifest.webmanifest'];
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(FILES)).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(
